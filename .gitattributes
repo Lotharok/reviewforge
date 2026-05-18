@@ -1,0 +1,24 @@
+# Normalizar finales de línea a LF para todos los archivos de texto
+* text=auto eol=lf
+
+# Forzar tipos específicos como texto (evita que Git los trate como binarios)
+*.cs     text diff=csharp
+*.js     text
+*.css    text
+*.cshtml text
+*.xml    text
+*.json   text
+*.config text
+*.asax   text
+*.master text
+*.sln    text
+*.csproj text
+
+# Archivos binarios conocidos
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.dll binary
+*.exe binary

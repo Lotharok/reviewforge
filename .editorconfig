@@ -1,0 +1,323 @@
+﻿# EditorConfig es el formato oficial en .NET 8+
+# Configuración optimizada para .NET 8+ con NetAnalyzers + Roslynator
+# Solo incluye reglas NO-DEFAULT para mantenerlo mantenible
+# https://editorconfig.org
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+
+[*.cs]
+#### CONFIGURACIÓN BASE ####
+indent_size = 4
+indent_style = space
+tab_width = 4
+spelling_languages = es-es,en-us
+
+#### C# LANGUAGE KEYWORDS ####
+csharp_nullable_reference_types = enable
+
+#### CONVENCIONES DE ESTILO - SOLO NO-DEFAULT ####
+
+# VAR - Moderno (cambiar a warning si quieres forzar)
+csharp_style_var_for_built_in_types = true:suggestion
+csharp_style_var_when_type_is_apparent = true:suggestion
+csharp_style_var_elsewhere = true:suggestion
+
+# EXPRESSION BODIES - Solo los diferentes al default
+csharp_style_expression_bodied_methods = true:suggestion
+csharp_style_expression_bodied_operators = true:suggestion
+csharp_style_expression_bodied_properties = true:suggestion
+csharp_style_expression_bodied_indexers = true:suggestion
+csharp_style_expression_bodied_accessors = true:suggestion
+csharp_style_expression_bodied_lambdas = true:suggestion
+
+# PATTERN MATCHING - .NET 8+
+csharp_style_prefer_pattern_matching = true:suggestion
+csharp_style_prefer_not_pattern = true:suggestion
+csharp_style_prefer_extended_property_pattern = true:suggestion
+
+# BRACES - FORZAR
+csharp_prefer_braces = true:warning
+
+# TRAILING COMMAS - Moderno
+dotnet_style_allow_trailing_comma = true:warning
+
+# USING DIRECTIVES
+csharp_using_directive_placement = outside_namespace:warning
+
+# FILE-SCOPED NAMESPACES - .NET 6+
+csharp_style_file_scoped_namespaces = true:warning
+
+# === ORDEN DE USINGS ===
+# System.* primero, luego el resto alfabéticamente
+dotnet_sort_system_directives_first = true
+
+# Separar grupos de usings con línea en blanco
+dotnet_separate_import_directive_groups = false
+
+# PRIMARY CONSTRUCTORS - .NET 8
+csharp_style_prefer_primary_constructors = true:suggestion
+
+# BLANK LINES
+dotnet_style_allow_multiple_blank_lines_experimental = false:warning
+csharp_style_allow_blank_line_after_colon_in_constructor_initializer_experimental = false:warning
+csharp_style_allow_blank_lines_between_consecutive_braces_experimental = false:warning
+
+# SPACING
+csharp_space_after_cast = false
+csharp_space_after_keywords_in_control_flow_statements = true
+csharp_space_between_method_call_parameter_list_parentheses = false
+csharp_space_between_method_declaration_parameter_list_parentheses = false
+csharp_space_between_parentheses = false
+csharp_space_before_colon_in_inheritance_clause = true
+csharp_space_after_colon_in_inheritance_clause = true
+csharp_space_around_binary_operators = before_and_after
+csharp_space_between_method_declaration_empty_parameter_list_parentheses = false
+csharp_space_between_method_call_name_and_opening_parenthesis = false
+csharp_space_between_method_call_empty_parameter_list_parentheses = false
+
+# INDENTATION
+csharp_indent_labels = one_less_than_current
+csharp_indent_case_contents = true
+csharp_indent_case_contents_when_block = false
+csharp_indent_switch_labels = true
+csharp_indent_block_contents = true
+csharp_indent_braces = false
+
+# NEW LINE
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+csharp_new_line_before_members_in_object_initializers = true
+csharp_new_line_before_members_in_anonymous_types = true
+csharp_new_line_between_query_expression_clauses = true
+
+#### CONVENCIONES DE NOMBRES - ESTÁNDAR .NET ####
+
+# === NO USAR THIS. ===
+# Convención moderna: No usar this. cuando no es necesario
+dotnet_style_qualification_for_field = false:warning
+dotnet_style_qualification_for_property = false:warning
+dotnet_style_qualification_for_method = false:warning
+dotnet_style_qualification_for_event = false:warning
+
+# === ESTILOS DE NOMBRES ===
+
+# PascalCase
+dotnet_naming_style.pascal_case_style.capitalization = pascal_case
+
+# camelCase
+dotnet_naming_style.camel_case_style.capitalization = camel_case
+
+# _camelCase para fields privados (estándar moderno .NET)
+dotnet_naming_style.camel_case_underscore_style.required_prefix = _
+dotnet_naming_style.camel_case_underscore_style.capitalization = camel_case
+
+# s_camelCase para static fields privados
+dotnet_naming_style.static_field_style.required_prefix = s_
+dotnet_naming_style.static_field_style.capitalization = camel_case
+
+# === REGLAS DE NAMING ===
+
+# Tipos públicos y protegidos - PascalCase
+dotnet_naming_rule.public_types_pascal_case.severity = warning
+dotnet_naming_rule.public_types_pascal_case.symbols = public_types_symbols
+dotnet_naming_rule.public_types_pascal_case.style = pascal_case_style
+dotnet_naming_symbols.public_types_symbols.applicable_kinds = class,struct,interface,enum,record,record_struct,delegate
+dotnet_naming_symbols.public_types_symbols.applicable_accessibilities = public,protected,protected_internal
+
+# Interfaces - IPascalCase
+dotnet_naming_rule.interfaces_i_prefix.severity = warning
+dotnet_naming_rule.interfaces_i_prefix.symbols = interface_symbols
+dotnet_naming_rule.interfaces_i_prefix.style = i_prefix_style
+dotnet_naming_symbols.interface_symbols.applicable_kinds = interface
+dotnet_naming_symbols.interface_symbols.applicable_accessibilities = *
+dotnet_naming_style.i_prefix_style.required_prefix = I
+dotnet_naming_style.i_prefix_style.capitalization = pascal_case
+
+# Métodos (TODOS - públicos y privados) - PascalCase
+dotnet_naming_rule.methods_pascal_case.severity = warning
+dotnet_naming_rule.methods_pascal_case.symbols = method_symbols
+dotnet_naming_rule.methods_pascal_case.style = pascal_case_style
+dotnet_naming_symbols.method_symbols.applicable_kinds = method
+dotnet_naming_symbols.method_symbols.applicable_accessibilities = *
+
+# Propiedades (TODAS) - PascalCase
+dotnet_naming_rule.properties_pascal_case.severity = warning
+dotnet_naming_rule.properties_pascal_case.symbols = property_symbols
+dotnet_naming_rule.properties_pascal_case.style = pascal_case_style
+dotnet_naming_symbols.property_symbols.applicable_kinds = property
+dotnet_naming_symbols.property_symbols.applicable_accessibilities = *
+
+# Eventos - PascalCase
+dotnet_naming_rule.events_pascal_case.severity = warning
+dotnet_naming_rule.events_pascal_case.symbols = event_symbols
+dotnet_naming_rule.events_pascal_case.style = pascal_case_style
+dotnet_naming_symbols.event_symbols.applicable_kinds = event
+dotnet_naming_symbols.event_symbols.applicable_accessibilities = *
+
+# Campos privados (no static) - _camelCase
+dotnet_naming_rule.private_fields_underscore_camel.severity = warning
+dotnet_naming_rule.private_fields_underscore_camel.symbols = private_fields_symbols
+dotnet_naming_rule.private_fields_underscore_camel.style = camel_case_underscore_style
+dotnet_naming_symbols.private_fields_symbols.applicable_kinds = field
+dotnet_naming_symbols.private_fields_symbols.applicable_accessibilities = private
+dotnet_naming_symbols.private_fields_symbols.required_modifiers = !static,!const
+
+# Campos static privados - s_camelCase
+dotnet_naming_rule.private_static_fields_s_prefix.severity = warning
+dotnet_naming_rule.private_static_fields_s_prefix.symbols = private_static_field_symbols
+dotnet_naming_rule.private_static_fields_s_prefix.style = static_field_style
+dotnet_naming_symbols.private_static_field_symbols.applicable_kinds = field
+dotnet_naming_symbols.private_static_field_symbols.applicable_accessibilities = private
+dotnet_naming_symbols.private_static_field_symbols.required_modifiers = static,!const
+
+# Constantes públicas - PascalCase (convención estándar C#)
+dotnet_naming_rule.public_constants_pascal_case.severity = warning
+dotnet_naming_rule.public_constants_pascal_case.symbols = public_constant_symbols
+dotnet_naming_rule.public_constants_pascal_case.style = pascal_case_style
+dotnet_naming_symbols.public_constant_symbols.applicable_kinds = field
+dotnet_naming_symbols.public_constant_symbols.applicable_accessibilities = public,internal,protected,protected_internal
+dotnet_naming_symbols.public_constant_symbols.required_modifiers = const
+
+# Constantes privadas - PascalCase (estándar C#)
+dotnet_naming_rule.private_constants_pascal_case.severity = warning
+dotnet_naming_rule.private_constants_pascal_case.symbols = private_constant_symbols
+dotnet_naming_rule.private_constants_pascal_case.style = pascal_case_style
+dotnet_naming_symbols.private_constant_symbols.applicable_kinds = field
+dotnet_naming_symbols.private_constant_symbols.applicable_accessibilities = private
+dotnet_naming_symbols.private_constant_symbols.required_modifiers = const
+
+# Campos protected/internal - _camelCase
+dotnet_naming_rule.protected_fields_underscore.severity = warning
+dotnet_naming_rule.protected_fields_underscore.symbols = protected_field_symbols
+dotnet_naming_rule.protected_fields_underscore.style = camel_case_underscore_style
+dotnet_naming_symbols.protected_field_symbols.applicable_kinds = field
+dotnet_naming_symbols.protected_field_symbols.applicable_accessibilities = protected,internal,protected_internal
+dotnet_naming_symbols.protected_field_symbols.required_modifiers = !const
+
+# Parámetros y variables locales - camelCase
+dotnet_naming_rule.parameters_camel_case.severity = warning
+dotnet_naming_rule.parameters_camel_case.symbols = parameter_symbols
+dotnet_naming_rule.parameters_camel_case.style = camel_case_style
+dotnet_naming_symbols.parameter_symbols.applicable_kinds = parameter,local
+dotnet_naming_symbols.parameter_symbols.applicable_accessibilities = *
+
+#### ANÁLISIS DE CÓDIGO - SOLO REGLAS CRÍTICAS ####
+#### Las reglas por defecto son buenas, solo override las importantes ####
+
+# === DOCUMENTACIÓN ===
+dotnet_diagnostic.SA1623.severity = None
+dotnet_diagnostic.SA1633.severity = None
+dotnet_diagnostic.SA1642.severity = None
+dotnet_diagnostic.CS1591.severity = warning    # Missing XML comment for publicly visible type or member
+
+# === NULLABILITY - .NET 8+ (crítico con NRT habilitado) ===
+dotnet_diagnostic.CS8618.severity = warning    # Non-nullable field uninitialized
+dotnet_diagnostic.CS8602.severity = warning    # Dereference of possibly null reference
+dotnet_diagnostic.CS8603.severity = warning    # Possible null reference return
+
+# === SEGURIDAD - ERRORES ===
+dotnet_diagnostic.CA2100.severity = error      # SQL injection
+dotnet_diagnostic.CA5350.severity = error      # Weak cryptography
+dotnet_diagnostic.CA5359.severity = error      # No deshabilitar validación certificados
+
+# === MEMORY MANAGEMENT ===
+dotnet_diagnostic.CA1001.severity = error      # Types con IDisposable fields
+dotnet_diagnostic.CA2000.severity = suggestion # Dispose objects - suggestion por escenarios DI con transferencia de ownership
+dotnet_diagnostic.CA2213.severity = suggestion # Disposable fields dispose - suggestion por escenarios DI donde no se es dueño del objeto
+
+# === ASYNC/AWAIT ===
+dotnet_diagnostic.CA2008.severity = warning    # Don't create tasks without passing TaskScheduler
+dotnet_diagnostic.CA2016.severity = warning    # Forward CancellationToken
+dotnet_diagnostic.CS4014.severity = warning    # Async call not awaited
+
+# === RENDIMIENTO ===
+dotnet_diagnostic.CA1827.severity = warning    # Don't use Count when Any exists
+dotnet_diagnostic.CA1829.severity = warning    # Use Count instead of LongCount
+dotnet_diagnostic.CA1846.severity = warning    # Use AsSpan over Substring
+dotnet_diagnostic.CA1859.severity = suggestion # Use concrete types - suggestion por conflicto con DI e interfaces
+dotnet_diagnostic.CA1861.severity = warning    # Avoid constant arrays as arguments
+dotnet_diagnostic.CA1869.severity = warning    # Cache and reuse JsonSerializerOptions
+
+# === CÓDIGO MUERTO ===
+dotnet_diagnostic.CA1811.severity = warning    # Uncalled private code
+dotnet_diagnostic.CA1823.severity = warning    # Unused private fields
+
+# === EXCEPCIONES ===
+dotnet_diagnostic.CA2219.severity = error      # No exceptions in finally
+
+# === LINQ MODERNOS ===
+dotnet_diagnostic.CA1851.severity = warning    # Possible multiple enumeration
+dotnet_diagnostic.CA1864.severity = warning    # Prefer TryGetValue
+
+# === GLOBALIZATION (multi-tenant) ===
+dotnet_diagnostic.CA1310.severity = suggestion # Specify StringComparison for correctness
+
+#### IDE DIAGNOSTICS ####
+dotnet_diagnostic.IDE0003.severity = none
+
+# Imports no usados - ERROR
+dotnet_diagnostic.IDE0005.severity = error
+
+# Ubicación de usings (fuera de namespace)
+dotnet_diagnostic.IDE0065.severity = warning
+
+# Código inalcanzable
+dotnet_diagnostic.IDE0035.severity = warning
+
+# Asignaciones no usadas
+dotnet_diagnostic.IDE0059.severity = warning
+
+# === CÓDIGO NO UTILIZADO ===
+dotnet_diagnostic.IDE0051.severity = warning   # Miembros privados no usados
+dotnet_diagnostic.IDE0052.severity = warning   # Miembros privados no leídos (write-only)
+dotnet_diagnostic.IDE0060.severity = warning   # Parámetros no usados
+
+# === FORMATTING ===
+dotnet_diagnostic.IDE0055.severity = warning   # Fix formatting (incluye orden de usings)
+
+# === NAMING VIOLATIONS ===
+dotnet_diagnostic.IDE1006.severity = none   # Naming rule violations (s_ prefix, PascalCase, etc.)
+
+#### ROSLYNATOR ANALYZERS ####
+# Roslynator trae ~500 reglas. Aquí ajustamos solo las que queremos cambiar del default.
+# Referencia completa: https://josefpihrt.github.io/docs/roslynator/analyzers/
+
+# === REGLAS ÚTILES (ya habilitadas por default) ===
+# RCS1102: Make class static
+# RCS1077: Optimize LINQ method call
+# RCS1118: Mark local variable as const
+# RCS1146: Use conditional access
+# RCS1197: Optimize StringBuilder.Append call
+# RCS1179: Use return instead of assignment
+
+#### CONFIGURACIÓN POR PROYECTO ####
+
+# Para proyectos de tests
+[*Tests/**/*.cs]
+dotnet_diagnostic.CS1591.severity = none       # No XML comments en tests
+dotnet_diagnostic.CA1707.severity = none       # Underscores en nombres de test
+dotnet_diagnostic.CA1811.severity = none       # Métodos sin usar (helpers)
+dotnet_diagnostic.CA1823.severity = none       # Campos sin usar
+dotnet_diagnostic.CA1034.severity = none       # Nested types (útil para test fixtures)
+dotnet_diagnostic.CA1062.severity = none       # Validate arguments (xUnit los inyecta)
+dotnet_diagnostic.CA1861.severity = none       # Constant arrays en tests (legibilidad > performance)
+dotnet_diagnostic.CA1869.severity = none       # Cache and reuse JsonSerializerOptions
+
+# Para entidades - menos estricto
+[**/Entities/**/*.cs]
+dotnet_diagnostic.CS1591.severity = none       # No XML comments en entidades
+dotnet_diagnostic.CA1707.severity = none       # Underscores en propiedades
+dotnet_diagnostic.CA1822.severity = none       # No forzar static
+
+# Namespace Plano - Proyectos de infraestructura específicos
+[Shared.Cache.Infrastructure/**/*.cs]
+dotnet_diagnostic.IDE0130.severity = none      # Suppress IDE0130 for projects using flat namespace structure
+
+[Shared.SalesChannel.Infrastructure/**/*.cs]
+dotnet_diagnostic.IDE0130.severity = none      # Suppress IDE0130 for projects using flat namespace structure

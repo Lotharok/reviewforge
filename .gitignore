@@ -1,0 +1,67 @@
+## .NET Core
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## NuGet
+**/packages/*
+*.nupkg
+*.snupkg
+
+## IDE
+.vs/
+.vscode/settings.json
+.idea/
+*.swp
+*~
+.claude/
+
+## OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+.DS_Store?
+._*
+
+## Logs
+logs/
+*.log
+
+## Data (SQLite databases, reports, working directory)
+# Migration scripts should ALWAYS be tracked
+!/Data/Migrations/
+!/Data/Migrations/*.sql
+
+# Runtime data files and folders (explicit paths)
+/Data/codereview.db*
+/Data/reports/
+/Data/workdir/
+
+# Generic runtime folders at root only
+/data/
+/reports/
+/workdir/
+
+## Secrets and credentials - NEVER commit these
+appsettings.local.json
+appsettings.Development.json
+appsettings.*.local.json
+secrets.json
+connectionstrings.json
+*.pfx
+*.pem
+*.key
+
+## Test results
+TestResults/
+BuildLog.*
+
+## Publish artifacts
+publish/
+
+## Temp files
+*.tmp
+*.bak

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="CodeReview.Tests/CodeReview.Tests.csproj" />
+  <Project Path="CodeReview/CodeReview.csproj" />
+</Solution>
